@@ -255,7 +255,7 @@ El Product Backlog reúne las funcionalidades previstas para el sistema y descri
 
 ## Resumen del Product Backlog
 
- Código  Funcionalidad 
+ 
 
 •HU-01 = Acceso al sistema 
 • HU-02 = Recuperación de contraseña 
