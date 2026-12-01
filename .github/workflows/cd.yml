@@ -6,9 +6,17 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  security-events: write
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+
+    
+ permissions:
+      contents: write
 
     steps:
       - name: 1. Checkout del Código Fuente
