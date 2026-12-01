@@ -88,31 +88,6 @@ participant Repo as EstudianteRepository
  Controller-->>Docente: Respuesta HTTP 200 (OK + Alertas)
 
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Rector as Rector
-    participant Controller as RectorController
-    participant Gestor as GestorEstudiantes
-    participant Repo as EstudianteRepository
-    participant Notificador as ServicioNotificacion
 
-    Rector->>Controller: consultarEstudiante(idEstudiante)
-    Controller->>Repo: buscarEstudiantePorId(idEstudiante)
-    Repo-->>Controller: objetoEstudiante
 
-    Controller->>Gestor: procesarInformacion(objetoEstudiante)
-    activate Gestor
-    Gestor->>Gestor: verificarEstadoAcademico()
-    Gestor-->>Controller: informacionEstudiante
-    deactivate Gestor
 
-    Controller-->>Rector: mostrarInformacion(informacionEstudiante)
-
-    Rector->>Controller: generarComunicado(idEstudiante, mensaje)
-    Controller->>Notificador: enviarNotificacion(mensaje)
-    activate Notificador
-    Notificador-->>Controller: confirmacionEnvio
-    deactivate Notificador
-
-    Controller-->>Rector: Respuesta HTTP 200 (Comunicado enviado)
