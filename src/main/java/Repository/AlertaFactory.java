@@ -1,5 +1,5 @@
+package repository;
 
-package com.masterminds.sate.factory;
 
 import com.masterminds.sate.Alerta;
 import com.masterminds.sate.AlertaAmarilla;
