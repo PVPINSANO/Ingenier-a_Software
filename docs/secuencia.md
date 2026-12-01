@@ -27,7 +27,7 @@ participant Repo as EstudianteRepository
  deactivate Gestor
  Controller-->>Docente: Respuesta HTTP 200 (OK + Alertas)
 ```
-
+```mermaid
 sequenceDiagram
     autonumber
     actor Rector as Rector
@@ -51,7 +51,7 @@ sequenceDiagram
     
     Gestor-->>-Controller: reporteConsolidadoRector
     Controller-->>-Rector: Respuesta HTTP 200 (OK + Reporte y Alertas)
-
+```
 
 ```mermaid
 sequenceDiagram
