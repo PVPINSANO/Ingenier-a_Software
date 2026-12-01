@@ -81,4 +81,4 @@ sequenceDiagram
  deactivate Gestor
  Controller-->>Docente: Respuesta HTTP 200 (OK + Alertas)
 
-
+```
