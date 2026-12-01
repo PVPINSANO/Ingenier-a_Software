@@ -155,3 +155,45 @@ Validaciones:
 fecha y hora disponible y agendar correctamente la cita.
 2. Verificar que una cita previamente agendada pueda cambiar su estado a confirmada 
 cuando el tutor/psicólogo seleccione la opción correspondiente.
+
+Resumen del Product Backlog
+
+Código
+
+Funcionalidad
+
+HU-01
+
+Acceso al sistema
+
+HU-02
+
+Recuperación de contraseña
+
+HU-03
+
+Control de permisos
+
+HU-04
+
+Registro de asistencia
+
+HU-05
+
+Administración de calificaciones
+
+HU-06
+
+Detección de inasistencias
+
+HU-07
+
+Evaluación del rendimiento
+
+HU-08
+
+Solicitud de tutorías
+
+HU-09
+
+Programación de citas
