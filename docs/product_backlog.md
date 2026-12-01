@@ -1,199 +1,269 @@
+# PRODUCT BACKLOG
+## SATE-UNIAJC – Equipo Máster Minds
 
-# HU-01 
-Como usuario del sistema, quiero iniciar sesión con mi correo institucional y contraseña,
-para acceder a mis funciones según mi rol (Docente, Estudiante, director).
-
-## HU-01 Inicio de session:
-Escenario 1 Inicio de sesion valido
-
-Given: Dado que el usuario tiene una cuenta registrada en el sistema y esté en la pagina de inicio de sesión.
-When: Cuando el Usuario escriba correctamente su correo institucional y contraseña y da click en el boton iniciar sesion.
-Then: Entonces podrá acceder a las funciones disponibles segun el rol que identifique el sistema  (docente, Estudiante, director).
-
-Escenario 2 Inicio de sesion inalido:
-Given: Dado que el Usuario no tiene una cuenta registrada en el Sistema,
-When: Cuando el Usuario digite una correo institucional y una contraseña y le click en iniciar sesion.
-Then: Entonces el Sistema no lo dejara ingresar al tener credenciales incorrectos o inexistentes.
-
-Validaciones:
-Verificar que el correo y contraseña estén guardados en el Sistema
-Verificar que el correo y contraseña estén diligenciadps correctamente.
-
-# HU-02 
-Escenario 2: Solicitud de cambio de clave
-
-Dado que: Dado que el usuario está en la pantalla de Login y presiona la opción “Olvidé mi contraseña”.
-
-Cuando: Cuando ingresa su correo institucional registrado y hace clic en “Enviar enlace de recuperación”.
-
-Entonces: Entonces el sistema valida que el correo existe en la base de datos, envía un enlace con un token temporal a su correo institucional y muestra un mensaje en pantalla confirmando el envío.
-Validaciones 
-•	HU02-01 - Inicio de sesión exitoso - Correo y contraseña correctos - Generación de token y redirección al Dashboard.
-
-•	HU02-02 - Credenciales incorrectas - Correo o contraseña no coinciden - Mensaje de error "Credenciales inválidas".
-
-# HU-03
-Escenario 3: Restricción de acceso por rol
-
-Dado que: Dado que un estudiante con sesión activa intenta acceder directamente a la ruta o URL de “Registro de Notas” (función exclusiva de docentes).
-
-Cuando: Cuando el servidor/sistema intercepta la petición y valida los permisos asignados a su rol.
-
-Entonces: Entonces el sistema deniega el acceso, muestra una pantalla o mensaje de error " Sin Autorización" y lo redirige automáticamente a su login de estudiante.
-
-Validaciones 
-•	HU03-01 - Restricción por rol - Estudiante con sesión activa ingresa a la URL "registro-notas" - Denegación de acceso, mensaje "Sin Autorización" y redirección al login de estudiante.
-
-•	HU03-02 - Intento de manipulación de rol - Estudiante modifica el token de sesión en el navegador para simular ser docente - El servidor valida el token, bloquea la petición y redirige al login.
-
-Verificar que los roles (Estudiante, docente, director) estén bien estructurados en cuanto a opciones.
-## HU-04: Registrar la asistencia diaria a clase:  
-Escenario 1: Asistencia
-Given: Dado que el docente necesita registrar la asistencia o inasistencia diaria de los estudiantes tendrá las opciones de asistió y no asistió.
-When: Cuando el estudiante este presente en la clase, selecciona la opción asistió.
-Then: El sistema registrara la asistencia del estudiante junto con la fecha.
-
-Escenario 2 inasistencia
-Given:  Dado que el docente necesita registrar la asistencia o inasistencia diaria de los estudiantes tendrá las opciones de asistió y no asistió.
-When: Cuando el estudiante no esté presente, se debe seleccionar la opción no asistió.
-Then: Entonces el sistema registrará la inasistencia del estudiante junto con la fecha.
-Validaciones:
-Verificar que cuando se seleccione cualquiera de las dos opciones, esta se registre correctamente.
-Verificar que el estudiante tenga una opción (no puede tener asistencia y a la vez no tener asistencia).
-Verificar que el estudiante este en
-
-# HU-05: Registro de calificaciones 
-Escenario 1: asignar nota.
-Given: dado que el docente necesita registra las notas, tendrá disponible unas casillas para colocar la nota
-When: Cuando el estudiante tenga una nota, la nota debe ser asignada a un a casilla
-Then: Entonces el sistema guardara la nota.
-
-Escenario 2. Nota no asignada
-Give: dado que el docente necesita registrar las notas de los estudiantes, tendrá disponible casillas para colocar la nota.
-When: Cuando el estudiante no tenga notas, la casilla quedara vacía y quedara con un 0 
-Then: Entonces el sistema debe guardar la nota del estudiante (0)
-Validaciones:
-Verificar que las notas queden guardadas correctamente.
-Verificar que las notas solo se le asignen a una actividad y a un solo estudiante.
-Verificar que la nota este en el rango permitido según la institución (0-5 o  0-10). 
+El Product Backlog reúne las funcionalidades previstas para el sistema y describe las necesidades de sus usuarios mediante historias de usuario y criterios de aceptación.
 
 
-# HU-06: Visualizar alertas por inasistencia
 
-Escenario 1: Generación y visualización de alerta roja
-Dado que: que un estudiante tenga registrado un porcentaje de 
-inasistencias superior al 15%.
-Cuando: el sistema actualiza o verifica el porcentaje de inasistencias del 
-estudiante.
-Entonces: el sistema debe generar una alerta roja y mostrarla al director 
-de programa para que pueda intervenir preventivamente.
-Escenario 2: Porcentaje de inasistencias permitido
-Dado que: que un estudiante tenga registrado un porcentaje de 
-inasistencias igual o inferior al 15%.
-Cuando: el sistema verifica el porcentaje de inasistencias del estudiante.
-Entonces: el sistema no debe generar una alerta roja para el estudiante.
-Validaciones
-1. Verificar que el sistema genere y muestre una alerta roja cuando un 
-estudiante supere el 15% de inasistencias. 
-2. Verificar que el sistema no genere una alerta roja cuando el 
-porcentaje de inasistencias sea igual o inferior al 15%.
+# HU-01. Acceso al sistema
 
-## # HU-07 : Recibir alertas por bajo promedio
+**Como** usuario registrado,  
+**quiero** ingresar utilizando mi correo institucional y contraseña,  
+**para** acceder a las opciones correspondientes a mi perfil.
 
-Escenario 1: Generación de alerta amarilla
-Dado que: que un estudiante tenga registrado un promedio ponderado 
-inferior a 3.0.
-Cuando: el sistema verifique y actualice el promedio ponderado del 
-estudiante.
-Entonces: el sistema debe generar una alerta amarilla para el director, 
-indicando que el estudiante requiere asesoría. 
+### Criterios de aceptación
 
-Escenario 2: Estudiante sin alerta
-Dado que: que un estudiante tenga registrado un promedio ponderado 
-igual o superior a 3.0.
-Cuando: el sistema verifique y actualice el promedio ponderado del 
-estudiante.
-Entonces: el sistema no debe generar una alerta amarilla para ese 
-estudiante.
-Validaciones
-1. Verificar que el sistema genere una alerta amarilla cuando el 
-promedio ponderado del estudiante sea inferior a 3.0. 
-2. Verificar que el sistema no genere una alerta amarilla cuando el 
-promedio ponderado sea igual o superior a 3.0.
+**Escenario 1: Acceso autorizado**
 
-# HU-08 : Solicitar tutoría de académica.
-Escenario 1: Solicitud exitosa
-Given (Dado que): que el estudiante en riesgo ha ingresado al portal móvil y tiene habilitada la 
-opción de tutorías académicas.
-When (Cuando): selecciona la opción de solicitar tutoría, elige la asignatura y confirma la 
-solicitud.
-Then (Entonces): el sistema debe registrar la solicitud y mostrar un mensaje confirmando que la 
-tutoría fue solicitada correctamente.
-Escenario 2: Datos imcompletos
-Given (Dado): que el estudiante en riesgo se encuentra en el formulario de solicitud de tutoría.
-When (Cuando): intenta enviar la solicitud sin seleccionar una asignatura.
-Then (Entonces): el sistema debe impedir el envío y mostrar un mensaje indicando que debe 
-seleccionar una asignatura.
-Validaciones
-1. Verificar que un estudiante en riesgo pueda seleccionar una asignatura y enviar 
-correctamente la solicitud de tutoría.
-2. Verificar que el sistema no permita enviar la solicitud cuando el estudiante no haya 
-seleccionado una asignatura y que muestre el mensaje correspondiente.
-# HU-09: Agendar y confirmar citas de acompañamiento
-Escenario 1: Agendar una cita.
-Given (Dado): que el tutor/psicólogo ha ingresado al portal y tiene estudiantes asignados.
-When (Cuando): selecciona un estudiante, elige una fecha y hora disponible y confirma la cita.
-Then (Entonces): el sistema debe registrar la cita y mostrar un mensaje indicando que fue 
-agendada correctamente.
-Escenario 2: Confirmar una cita.
-Given (Dado): que existe una cita previamente agendada con un estudiante asignado.
-When (Cuando): el tutor/psicólogo selecciona la cita y pulsa la opción "Confirmar".
-Then (Entonces): el sistema debe actualizar el estado de la cita a "Confirmada" y mostrar la 
-confirmación correspondiente.
-Validaciones:
-1. Verificar que el tutor/psicólogo pueda seleccionar un estudiante asignado, elegir una 
-fecha y hora disponible y agendar correctamente la cita.
-2. Verificar que una cita previamente agendada pueda cambiar su estado a confirmada 
-cuando el tutor/psicólogo seleccione la opción correspondiente.
+- Dado que el usuario tiene una cuenta activa.
+- Cuando introduce correctamente sus credenciales.
+- Entonces el sistema permite el ingreso y muestra las funcionalidades de su rol.
 
-# Resumen del Product Backlog
+**Escenario 2: Datos incorrectos**
 
-Código
+- Dado que el usuario se encuentra en el formulario de acceso.
+- Cuando introduce un correo o contraseña que no corresponde a una cuenta válida.
+- Entonces el sistema rechaza el ingreso y presenta un mensaje informativo.
 
-Funcionalidad
+### Validaciones
+- Comprobar que el correo y la contraseña hayan sido ingresados.
+- Verificar que las credenciales correspondan a un usuario registrado.
+- Identificar correctamente el perfil del usuario.
 
-# HU-01
 
-Acceso al sistema
 
-# HU-02
+# HU-02. Recuperación de contraseña
 
-Recuperación de contraseña
+**Como** usuario del sistema,  
+**quiero** recuperar mi contraseña mediante mi correo institucional,  
+**para** restablecer el acceso cuando no recuerde mis datos de ingreso.
 
-# HU-03
+### Criterios de aceptación
 
-Control de permisos
+**Escenario 1: Solicitud de recuperación**
 
-# HU-04
+- Dado que el usuario está en la pantalla de inicio de sesión.
+- Cuando selecciona la opción de recuperar contraseña e introduce su correo institucional.
+- Entonces el sistema verifica la cuenta y, si corresponde, envía un enlace temporal de recuperación.
 
-Registro de asistencia
+**Escenario 2: Correo no registrado**
 
-# HU-05
+- Dado que se solicita recuperar una cuenta.
+- Cuando el correo ingresado no corresponde a una cuenta registrada.
+- Entonces el sistema informa que no puede procesar la solicitud.
 
-Administración de calificaciones
+### Validaciones
+- Comprobar el formato del correo.
+- Verificar que la cuenta exista.
+- Validar el token temporal antes de permitir el cambio de contraseña.
 
-# HU-06
 
-Detección de inasistencias
 
-# HU-07
+# HU-03. Control de permisos según el perfil
 
-Evaluación del rendimiento
+**Como** administrador del sistema,  
+**quiero** que las funcionalidades estén restringidas de acuerdo con los roles,  
+**para** que cada usuario utilice únicamente las opciones que le corresponden.
 
-# HU-08
+### Criterios de aceptación
 
-Solicitud de tutorías
+**Escenario 1: Acceso permitido**
 
-# HU-09
+- Dado que un usuario tiene una sesión activa.
+- Cuando ingresa a una funcionalidad autorizada para su perfil.
+- Entonces el sistema permite realizar la operación.
 
-Programación de citas
+**Escenario 2: Acceso restringido**
+
+- Dado que un estudiante intenta ingresar a una función exclusiva de docentes.
+- Cuando el sistema verifica sus permisos.
+- Entonces se rechaza la solicitud y se informa que no cuenta con autorización.
+
+### Validaciones
+- Comprobar los roles de estudiante, docente y director.
+- Verificar los permisos antes de ejecutar una operación.
+- Impedir que una modificación de los datos de sesión conceda privilegios adicionales.
+
+
+
+# HU-04. Registro de asistencia
+
+**Como** docente,  
+**quiero** registrar la asistencia de los estudiantes en cada clase,  
+**para** mantener actualizado su historial de participación académica.
+
+### Criterios de aceptación
+
+**Escenario 1: Registro de asistencia**
+
+- Dado que el docente tiene seleccionada una asignatura y un estudiante.
+- Cuando marca la opción de asistencia.
+- Entonces el sistema guarda el registro junto con su fecha.
+
+**Escenario 2: Registro de inasistencia**
+
+- Dado que el estudiante no se encuentra presente.
+- Cuando el docente selecciona la opción de inasistencia.
+- Entonces el sistema almacena el registro correspondiente.
+
+### Validaciones
+- Verificar que el estudiante pertenezca a la asignatura.
+- Comprobar que la fecha del registro sea válida.
+- Evitar que un estudiante tenga dos estados de asistencia para la misma clase.
+- Confirmar que el registro quede almacenado correctamente.
+
+
+
+# HU-05. Administración de calificaciones
+
+**Como** docente,  
+**quiero** ingresar y actualizar las notas de los estudiantes,  
+**para** llevar un control de su desempeño en las actividades académicas.
+
+### Criterios de aceptación
+
+**Escenario 1: Registro de calificación**
+
+- Dado que el docente tiene seleccionada una actividad y un estudiante.
+- Cuando ingresa una calificación válida.
+- Entonces el sistema almacena la nota asociada al estudiante y a la actividad.
+
+**Escenario 2: Calificación pendiente**
+
+- Dado que existe una actividad sin una nota asignada.
+- Cuando se realiza el proceso de registro establecido para la actividad.
+- Entonces el sistema conserva el tratamiento de nota pendiente definido para el proyecto.
+
+### Validaciones
+- Comprobar que la calificación esté dentro de la escala institucional.
+- Verificar que la nota corresponda al estudiante y a la actividad seleccionada.
+- Evitar asignaciones duplicadas para una misma actividad.
+- En el tratamiento de notas vacías se debe conservar la regla del proyecto original: registrar cero cuando se aplique esa condición.
+
+
+
+# HU-06. Detección de inasistencias
+
+**Como** director de programa,  
+**quiero** identificar a los estudiantes cuyo porcentaje de inasistencia supere el límite establecido,  
+**para** reconocer oportunamente posibles dificultades de permanencia académica.
+
+### Criterios de aceptación
+
+**Escenario 1: Inasistencia superior al límite**
+
+- Dado que un estudiante acumula un porcentaje de inasistencia superior al 15 %.
+- Cuando el sistema actualiza o revisa sus registros.
+- Entonces genera una alerta roja para su seguimiento.
+
+**Escenario 2: Inasistencia dentro del límite**
+
+- Dado que el porcentaje de inasistencia es igual o inferior al 15 %.
+- Cuando se ejecuta la evaluación.
+- Entonces no se genera una alerta roja por inasistencia.
+
+### Validaciones
+- Calcular el porcentaje con base en las clases registradas.
+- Generar la alerta roja únicamente cuando el resultado supere el 15 %.
+- No generar la alerta roja cuando el resultado sea exactamente 15 % o inferior.
+- Mostrar la alerta en la consulta correspondiente.
+
+
+
+# HU-07. Identificación de rendimiento académico
+
+**Como** director de programa,  
+**quiero** conocer los estudiantes cuyo promedio se encuentre entre 3.0 y 3.4,  
+**para** identificar posibles dificultades y promover acciones de acompañamiento.
+
+### Criterios de aceptación
+
+**Escenario 1: Promedio dentro del intervalo de alerta**
+
+- Dado que un estudiante tiene un promedio entre 3.0 y 3.4, incluidos ambos extremos.
+- Cuando el sistema realiza la evaluación de sus calificaciones.
+- Entonces genera una alerta amarilla.
+
+**Escenario 2: Promedio fuera del intervalo**
+
+- Dado que el promedio del estudiante es inferior a 3.0 o superior a 3.4.
+- Cuando el sistema realiza la evaluación.
+- Entonces no genera una alerta amarilla por este criterio.
+
+### Validaciones
+- Verificar que el promedio se encuentre calculado correctamente.
+- Generar alerta amarilla desde 3.0 hasta 3.4 inclusive.
+- Comprobar los valores límite 3.0 y 3.4.
+- Dar prioridad a la alerta roja si también existe una inasistencia superior al 15 %.
+
+
+
+# HU-08. Solicitud de tutorías académicas
+
+**Como** estudiante,  
+**quiero** solicitar una tutoría relacionada con una asignatura,  
+**para** recibir orientación cuando presente dificultades en mi proceso de aprendizaje.
+
+### Criterios de aceptación
+
+**Escenario 1: Solicitud completada**
+
+- Dado que el estudiante ha ingresado al sistema y tiene disponible la opción de tutorías.
+- Cuando selecciona una asignatura y confirma la solicitud.
+- Entonces el sistema registra la petición y muestra un mensaje de confirmación.
+
+**Escenario 2: Información incompleta**
+
+- Dado que el estudiante está diligenciando el formulario de solicitud.
+- Cuando intenta enviarlo sin seleccionar una asignatura.
+- Entonces el sistema impide el registro y solicita completar el dato faltante.
+
+### Validaciones
+- Comprobar que el estudiante tenga acceso al módulo.
+- Verificar que se haya seleccionado una asignatura.
+- Confirmar que la solicitud quede registrada.
+
+
+
+# HU-09. Programación y confirmación de citas
+
+**Como** tutor o profesional de acompañamiento,  
+**quiero** programar y confirmar citas con los estudiantes asignados,  
+**para** organizar las actividades de orientación académica.
+
+### Criterios de aceptación
+
+**Escenario 1: Programación de cita**
+
+- Dado que el profesional ha ingresado al sistema y tiene estudiantes asignados.
+- Cuando selecciona un estudiante y establece una fecha y hora disponibles.
+- Entonces el sistema registra la cita y confirma su programación.
+
+**Escenario 2: Confirmación de cita**
+
+- Dado que existe una cita previamente programada.
+- Cuando el profesional selecciona la opción de confirmar.
+- Entonces el sistema actualiza el estado de la cita a confirmada.
+
+### Validaciones
+- Comprobar que el estudiante esté asignado al profesional.
+- Verificar que la fecha y hora estén disponibles.
+- Evitar la programación de citas incompletas.
+- Confirmar que el estado de la cita se actualice correctamente.
+
+
+
+## Resumen del Product Backlog
+
+ Código  Funcionalidad 
+
+•HU-01 = Acceso al sistema 
+• HU-02 = Recuperación de contraseña 
+•HU-03 = Control de permisos 
+• HU-04 = Registro de asistencia 
+• HU-05 = Administración de calificaciones |
+• HU-06 = Detección de inasistencias 
+• HU-07 = Evaluación del rendimiento 
+• HU-08 = Solicitud de tutorías 
+• HU-09 = Programación de citas 
+
