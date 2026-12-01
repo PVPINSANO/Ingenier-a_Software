@@ -53,6 +53,7 @@ sequenceDiagram
     Controller-->>Rector: Respuesta HTTP 200 (OK + Reporte y Alertas)
 
 
+
 ```mermaid
 sequenceDiagram
  autonumber
