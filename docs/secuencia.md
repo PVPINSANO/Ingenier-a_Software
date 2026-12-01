@@ -37,21 +37,20 @@ sequenceDiagram
     participant Notif as ServicioNotificacion
     participant Repo as EstudianteRepositorio
 
-    Rector->>Controller: consultarAlertasCriticas(periodo, grado)
-    Controller->>Repo: obtenerEstudiantesConAlerta(periodo, grado)
-    Repo-->>Controller: listaEstudiantesRiesgo
-    Controller->>Gestor: gestionarSeguimientoRector(listaEstudiantesRiesgo)
-    Gestor->>Evaluador: verificarEstadisticasDesercion(listaEstudiantesRiesgo)
-    Evaluador-->>Gestor: resumenMetricasRiesgo
+    Rector->>+Controller: consultarAlertasCriticas(periodo, grado)
+    Controller->>+Repo: obtenerEstudiantesConAlerta(periodo, grado)
+    Repo-->>-Controller: listaEstudiantesRiesgo
+    Controller->>+Gestor: gestionarSeguimientoRector(listaEstudiantesRiesgo)
+    Gestor->>+Evaluador: verificarEstadisticasDesercion(listaEstudiantesRiesgo)
+    Evaluador-->>-Gestor: resumenMetricasRiesgo
     
     alt [Requiere Intervención Directa]
-        Gestor->>Notif: enviarCitacionAcudiente(idEstudiante, motivo)
-        Notif-->>Gestor: exitoNotificacion (true)
+        Gestor->>+Notif: enviarCitacionAcudiente(idEstudiante, motivo)
+        Notif-->>-Gestor: exitoNotificacion (true)
     end
     
-    Gestor-->>Controller: reporteConsolidadoRector
-    Controller-->>Rector: Respuesta HTTP 200 (OK + Reporte y Alertas)
-
+    Gestor-->>-Controller: reporteConsolidadoRector
+    Controller-->>-Rector: Respuesta HTTP 200 (OK + Reporte y Alertas)
 
 
 ```mermaid
