@@ -1,9 +1,9 @@
 package repository;
 
-
+import com.masterminds.sate.AlertaRoja;
 import com.masterminds.sate.Alerta;
 import com.masterminds.sate.AlertaAmarilla;
-import com.masterminds.sate.AlertaRoja;
+
 import com.masterminds.sate.Estudiante;
 import com.masterminds.sate.TipoAlerta;
 
