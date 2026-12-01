@@ -33,7 +33,7 @@ public class Main {
 
     private static void mostrarMenu() {
         System.out.println("==================================");
-        System.out.println("       SATE-UNIAJC | M脕STER MINDS");
+        System.out.println("       SATE-UNIAJC | MASTER MINDS");
         System.out.println("==================================");
         System.out.println("1. Registrar estudiante");
         System.out.println("2. Registrar asistencia");
@@ -46,7 +46,7 @@ public class Main {
     }
 
     private static void registrarEstudiante() {
-        String id = leerTexto("Identificaci贸n: ");
+        String id = leerTexto("Identificacion: ");
         String nombre = leerTexto("Nombre completo: ");
         String programa = leerTexto("Programa acad茅mico: ");
         sistema.registrarEstudiante(new Estudiante(id, nombre, programa));
@@ -54,7 +54,7 @@ public class Main {
     }
 
     private static void registrarAsistencia() {
-        String id = leerTexto("Identificaci贸n del estudiante: ");
+        String id = leerTexto("Identificacion del estudiante: ");
         String fechaTexto = leerTexto("Fecha (AAAA-MM-DD): ");
         LocalDate fecha = LocalDate.parse(fechaTexto);
         String respuesta = leerTexto("驴Asisti贸? (S/N): ");
@@ -64,14 +64,14 @@ public class Main {
     }
 
     private static void registrarCalificacion() {
-        String id = leerTexto("Identificaci贸n del estudiante: ");
-        double nota = leerDecimal("Calificaci贸n (0.0 a 5.0): ");
+        String id = leerTexto("Identificacion del estudiante: ");
+        double nota = leerDecimal("Calificacion (0.0 a 5.0): ");
         sistema.registrarCalificacion(id, nota);
-        System.out.println("Calificaci贸n registrada.");
+        System.out.println("Calificacion registrada.");
     }
 
     private static void consultarAlertas() {
-        String id = leerTexto("Identificaci贸n del estudiante: ");
+        String id = leerTexto("Identificacion del estudiante: ");
         Estudiante e = sistema.buscarEstudiante(id);
         if (e == null) throw new IllegalArgumentException("No se encontr贸 el estudiante.");
         Alerta alerta = sistema.consultarAlerta(id);
@@ -82,7 +82,7 @@ public class Main {
     }
 
     private static void consultarHistorial() {
-        String id = leerTexto("Identificaci贸n del estudiante: ");
+        String id = leerTexto("Identificacion del estudiante: ");
         Estudiante e = sistema.buscarEstudiante(id);
         if (e == null) throw new IllegalArgumentException("No se encontr贸 el estudiante.");
         System.out.println("Historial de " + e.getNombre() + ":");
@@ -93,7 +93,7 @@ public class Main {
     }
 
     private static void solicitarTutoria() {
-        String id = leerTexto("Identificaci贸n del estudiante: ");
+        String id = leerTexto("Identificacion del estudiante: ");
         String motivo = leerTexto("Motivo de la tutor铆a: ");
         sistema.solicitarTutoria(id, motivo);
         System.out.println("Solicitud de tutor铆a registrada.");
