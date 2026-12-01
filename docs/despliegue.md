@@ -17,7 +17,7 @@ graph TD
    UI -->|HTTPS / REST API| MVC
    Runner -->|Automated Deployment / SSH| MVC
    MVC -->|JDBC / SQL Connection| DB
-```
+``` mermaid
 flowchart TB
     subgraph USUARIO["Entorno del usuario"]
         A["Docente / Estudiante / Director"]
