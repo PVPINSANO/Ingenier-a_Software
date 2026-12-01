@@ -78,6 +78,5 @@ sequenceDiagram
     Gestor-->>-Controller: estadoAsistenciaActualizado
     Controller-->>-Estudiante: Respuesta HTTP 200 (OK + Historial y Alertas)
 
- deactivate Gestor
- Controller-->>Docente: Respuesta HTTP 200 (OK + Alertas)
+
 ```
