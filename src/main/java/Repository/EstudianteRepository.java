@@ -1,6 +1,6 @@
-package co.edu.uniajc.sate.repository;
+package repository;
 
-import co.edu.uniajc.sate.model.Estudiante;
+import com.masterminds.sate.Estudiante;
 import java.util.List;
 import java.util.Optional;
 
