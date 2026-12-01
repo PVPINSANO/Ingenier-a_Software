@@ -1,37 +1,26 @@
+```mermaid
 classDiagram
- Estudiante "1" -- "*" Alerta : genera
-
- 
- Estudiante "1" -- "*" RegistroAsistencia : registra
-
- 
- Docente "1" -- "*" Asignatura : dicta
-
- 
- Asignatura "1" -- "*" RegistroAsistencia : contiene
-
- 
- class Estudiante {
- 
- +Long idEstudiante
- 
- +String codigo
- 
- +double promedioAcumulado
- 
- }
- class Alerta {
- 
- +Long idAlerta
- 
- +String tipoAlerta
- 
- +LocalDateTime fechaGeneracion
- }
-
-
-
-
+    Estudiante "1" --> "0..*" RegistroAsistencia
+    Estudiante "1" --> "0..*" Nota : actividades
+    Estudiante "1" <-- "0..*" Alerta
+    class Estudiante {
+        codigo
+        nombre
+        promedio
+    }
+    class Nota {
+        actividad
+        valor
+    }
+    class RegistroAsistencia {
+        fecha
+        presente
+    }
+    class Alerta {
+        tipo
+        fechaGeneracion
+    }
+```
 
 
 
