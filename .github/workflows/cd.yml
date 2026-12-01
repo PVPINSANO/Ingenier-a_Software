@@ -6,13 +6,12 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: write
-
     steps:
       - name: 1. Checkout del Código Fuente
         uses: actions/checkout@v4
